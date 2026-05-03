@@ -1,5 +1,5 @@
 <div align="center">
-  <h1> BTC Forecaster</h1>
+  <h1>BTC Forecaster</h1>
   <p><strong>Predicting the Unpredictable with Enhanced Geometric Brownian Motion & Monte Carlo Simulations</strong></p>
   
   [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://btc-forecastergit-u6xbkwxgwbiljxcrjr2p55.streamlit.app/)
@@ -44,7 +44,7 @@ By running **10,000 Monte Carlo paths**, we generate a comprehensive distributio
 
 Crypto markets are notoriously volatile. To account for "fat tails" (extreme price movements), this system upgrades the baseline GBM with several advanced quantitative techniques:
 
-| Feature | Baseline GBM | Enhanced GBM 🚀 |
+| Feature | Baseline GBM | Enhanced GBM |
 |---|---|---|
 | **Noise Distribution** | Normal `N(0,1)` | **Student-t** (fat tails, df≈3–5) |
 | **Volatility ($\sigma$)**| Simple Standard Deviation | **EWMA ($\lambda=0.94$) + Rolling Blend** |
@@ -67,6 +67,18 @@ Crypto returns exhibit **fat tails**—extreme moves happen far more often than 
 | **Enhanced GBM** | 95.0% | **~90.6%*** | **~$1,034** | **~1,900** |
 
 > *Note: The Enhanced model achieves significantly **tighter intervals** (~18% narrower). Over time, the Adaptive Calibration engine dynamically adjusts the bounds, converging actual coverage back toward the 95% target using a rolling feedback loop.*
+
+---
+
+## Above & Beyond 
+
+To make this project stand out in a production or interview setting, I engineered several advanced features beyond the core requirements:
+
+- **Quant Finance Engineering (Fat-Tailed Distributions):** Standard models assume price returns are normally distributed. I implemented a **Student-t distribution via Maximum Likelihood Estimation (MLE)** to mathematically account for extreme crypto market volatility ("fat tails").
+- **Dynamic Regime Classification:** Built a classifier that continuously evaluates the market state (Calm, Normal, Volatile) and scales predictive boundaries in real time, preventing intervals from being unnecessarily wide during flat markets.
+- **Adaptive Calibration Loop:** Engineered a rolling feedback loop that tracks recent model performance. If actual coverage drops below 95%, the system dynamically self-corrects its percentile extraction bounds on the fly to aggressively seek target coverage.
+- **Production-Grade Software Architecture:** Designed a **Singleton** state-management pattern for the Streamlit dashboard, preventing computationally expensive re-instantiations and caching calibration states across UI auto-refreshes.
+- **Winkler Score Optimization:** Went beyond simple "accuracy" by scoring the model via the Winkler metric, heavily penalizing the model for wide, useless intervals, forcing the engine to prioritize precision without losing coverage.
 
 ---
 
@@ -95,7 +107,7 @@ btc_forecaster/
 
 ---
 
-## 💻 Running Locally
+## Running Locally
 
 ### 1. Install Dependencies
 Ensure you have Python 3.9+ installed, then run:
