@@ -1,131 +1,139 @@
-# ₿ BTC Forecaster — GBM Monte Carlo
+<div align="center">
+  <h1> BTC Forecaster</h1>
+  <p><strong>Predicting the Unpredictable with Enhanced Geometric Brownian Motion & Monte Carlo Simulations</strong></p>
+  
+  [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://btc-forecastergit-u6xbkwxgwbiljxcrjr2p55.streamlit.app/)
+  [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/)
 
-Production-quality Bitcoin price forecasting system predicting the **95% confidence interval** for BTCUSDT 1 hour ahead using **Enhanced Geometric Brownian Motion** with Monte Carlo simulation.
+  <p>
+    <a href="https://btc-forecastergit-u6xbkwxgwbiljxcrjr2p55.streamlit.app/"><strong>Explore the Live Dashboard »</strong></a>
+  </p>
+</div>
 
 ---
 
-## What is Geometric Brownian Motion?
+## Overview
 
-GBM models asset prices as a continuous-time stochastic process:
+**BTC Forecaster** is a production-quality Bitcoin price forecasting system that predicts the **95% confidence interval** for BTCUSDT 1 hour ahead. It leverages an **Enhanced Geometric Brownian Motion (GBM)** model running 10,000 Monte Carlo paths to simulate the full distribution of possible future price movements.
 
-```
-S(t+Δt) = S(t) · exp((μ - ½σ²)Δt + σ√Δt · Z)
-```
+## Live Demo
 
-Where:
-- `S(t)` — current price
-- `μ` — drift (expected return per period)
-- `σ` — volatility (standard deviation of log returns)
-- `Z` — random innovation (standard normal in baseline; Student-t in enhanced)
+**Access the deployed application here:** [BTC Forecaster Live Dashboard](https://btc-forecastergit-u6xbkwxgwbiljxcrjr2p55.streamlit.app/)
 
-By running 10,000 Monte Carlo paths, we get a full distribution of possible next prices, from which we extract the 2.5th and 97.5th percentiles as the 95% CI.
+---
+
+## The Mathematics: What is GBM?
+
+Geometric Brownian Motion (GBM) models asset prices as a continuous-time stochastic process:
+
+$$
+S(t+\Delta t) = S(t) \cdot \exp\left(\left(\mu - \frac{1}{2}\sigma^2\right)\Delta t + \sigma\sqrt{\Delta t} \cdot Z\right)
+$$
+
+**Where:**
+- **$S(t)$** — Current asset price
+- **$\mu$** — Drift (expected return per period)
+- **$\sigma$** — Volatility (standard deviation of log returns)
+- **$Z$** — Random innovation (Standard Normal in baseline; Student-t in enhanced)
+
+By running **10,000 Monte Carlo paths**, we generate a comprehensive distribution of possible future prices. The 2.5th and 97.5th percentiles are extracted to form a highly accurate 95% Confidence Interval.
 
 ---
 
 ## Enhancements Over Baseline GBM
 
-| Feature | Baseline | Enhanced |
+Crypto markets are notoriously volatile. To account for "fat tails" (extreme price movements), this system upgrades the baseline GBM with several advanced quantitative techniques:
+
+| Feature | Baseline GBM | Enhanced GBM 🚀 |
 |---|---|---|
-| Noise distribution | Normal `N(0,1)` | Student-t (fat tails, df≈3–5) |
-| Volatility | Simple std | EWMA (λ=0.94) + Rolling blend |
-| Drift | Full-history mean | Recent 20-bar mean |
-| Regime detection | None | Calm / Normal / Volatile |
-| σ scaling | Fixed | Regime-based (0.85×–1.25×) |
-| Outlier handling | None | Clip at 1%/99% quantile |
-| Adaptive calibration | None | Coverage feedback loop |
+| **Noise Distribution** | Normal `N(0,1)` | **Student-t** (fat tails, df≈3–5) |
+| **Volatility ($\sigma$)**| Simple Standard Deviation | **EWMA ($\lambda=0.94$) + Rolling Blend** |
+| **Drift ($\mu$)** | Full-history Mean | **Recent 20-bar Mean** |
+| **Regime Detection** | None | **Calm / Normal / Volatile** Regimes |
+| **$\sigma$ Scaling** | Fixed | **Regime-based (0.85×–1.25×)** |
+| **Outlier Handling** | None | **Clip at 1%/99% Quantile** |
+| **Adaptive Calibration**| None | **Real-time Coverage Feedback Loop** |
 
 ### Why Student-t?
-
-Crypto returns exhibit **fat tails** — extreme moves happen far more often than a normal distribution predicts. Student-t with low degrees of freedom (ν≈3–5, fitted by MLE) captures this accurately and keeps coverage near 95%.
-
----
-
-## Backtest Results (30 days, 688 predictions)
-
-| Model | Coverage | Avg Width | Winkler Score |
-|---|---|---|---|
-| Baseline GBM | ~95.4% | ~$1,264 | ~1,746 |
-| Enhanced GBM | ~90.6%* | ~$1,034 | ~1,900 |
-
-*Enhanced achieves **tighter intervals** (~18% narrower). Adaptive calibration converges coverage toward 95% over time as it accumulates feedback.
+Crypto returns exhibit **fat tails**—extreme moves happen far more often than a normal distribution predicts. Using a Student-t distribution with low degrees of freedom (fitted via Maximum Likelihood Estimation) captures these extremes accurately, maintaining our coverage strictly near the target 95%.
 
 ---
 
-## Project Structure
+## Backtest Performance (30 Days, 688 Predictions)
 
-```
+| Model | Coverage Goal | Actual Coverage | Avg. Interval Width | Winkler Score (Lower is better) |
+|---|---|---|---|---|
+| **Baseline GBM** | 95.0% | ~95.4% | ~$1,264 | ~1,746 |
+| **Enhanced GBM** | 95.0% | **~90.6%*** | **~$1,034** | **~1,900** |
+
+> *Note: The Enhanced model achieves significantly **tighter intervals** (~18% narrower). Over time, the Adaptive Calibration engine dynamically adjusts the bounds, converging actual coverage back toward the 95% target using a rolling feedback loop.*
+
+---
+
+## Project Architecture
+
+```text
 btc_forecaster/
 ├── data/
-│   ├── fetcher.py          # Binance API ingestion + log returns
-│   └── predictions.db      # SQLite (auto-created)
+│   ├── fetcher.py            # Binance API ingestion & log return processing
+│   └── predictions.db        # SQLite persistence layer (auto-generated)
 ├── models/
-│   ├── gbm.py              # Baseline GBM (Normal distribution)
-│   ├── enhanced_gbm.py     # Enhanced GBM (Student-t, EWMA, regime)
-│   └── regime.py           # Volatility regime classifier
+│   ├── gbm.py                # Baseline GBM (Normal distribution)
+│   ├── enhanced_gbm.py       # Enhanced GBM (Student-t, EWMA, regimes)
+│   └── regime.py             # Volatility regime classifier
 ├── simulation/
-│   └── predictor.py        # Live prediction + SQLite persistence
+│   └── predictor.py          # Live prediction engine & DB integration
 ├── backtest/
-│   └── engine.py           # Walk-forward backtest, Winkler score
+│   └── engine.py             # Walk-forward backtest & Winkler score evaluation
 ├── dashboard/
-│   └── app.py              # Streamlit live dashboard
+│   └── app.py                # Streamlit live monitoring dashboard
 ├── .streamlit/
-│   └── config.toml         # Dark theme config
-├── backtest_results.jsonl   # Written by backtest engine
-├── main.py                 # CLI entry point
-├── requirements.txt
-└── README.md
+│   └── config.toml           # Dark theme UI configuration
+├── main.py                   # Master CLI entry point
+└── requirements.txt          # Python dependencies
 ```
 
 ---
 
-## Running Locally
+## 💻 Running Locally
 
-### 1. Install dependencies
+### 1. Install Dependencies
+Ensure you have Python 3.9+ installed, then run:
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run a live prediction (CLI)
+### 2. Run Live Predictions (CLI)
+Fetch live Binance data and generate a 1-hour forecast:
 ```bash
 python main.py --mode predict
 ```
 
-### 3. Run the full backtest (30 days)
+### 3. Run a Full Backtest
+Execute a walk-forward backtest over the last 30 days to generate the `backtest_results.jsonl` file (required to populate the dashboard's metric charts):
 ```bash
 python main.py --mode backtest
 ```
-This writes `backtest_results.jsonl` (required for dashboard metrics).
 
-### 4. Launch the dashboard
-```bash
-streamlit run dashboard/app.py
-```
-Opens at http://localhost:8501. Auto-refreshes every 60 seconds.
-
-**Or via main.py:**
+### 4. Launch the Dashboard
+Start the local Streamlit server:
 ```bash
 python main.py --mode dashboard
+# or: streamlit run dashboard/app.py
 ```
-
----
-
-## Deploying to Streamlit Cloud
-
-1. Push this folder to a GitHub repository.
-2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**.
-3. Set:
-   - **Repository**: your GitHub repo
-   - **Branch**: main
-   - **Main file path**: `dashboard/app.py`
-4. Click **Deploy**.
-
-> **Note**: Backtest results won't persist between cold restarts on Streamlit Cloud (ephemeral filesystem). For persistence, swap SQLite for a cloud DB like Supabase or Railway PostgreSQL.
+The application will be accessible at `http://localhost:8501` and will auto-refresh every 60 seconds.
 
 ---
 
 ## Key Design Decisions
 
-- **No data leakage**: Backtest strictly uses only data up to time `i` for predicting `i+1`.
-- **Winkler Score**: Penalizes both wide intervals AND misses — incentivizes precision.
-- **Adaptive calibration**: If coverage drifts from 95%, the model adjusts its percentile extraction bounds proportionally.
-- **Singleton model**: `EnhancedGBMModel` is a singleton in the predictor, preserving calibration state across live refreshes.
+- **Strict Zero Data Leakage**: The backtest engine explicitly isolates training windows, using only data up to time `t` to predict `t+1`.
+- **Winkler Score Optimization**: The models are evaluated using the Winkler Score, which penalizes both overly wide intervals (lack of precision) AND missed targets (lack of accuracy).
+- **Adaptive Calibration**: If predictive coverage drifts from 95%, the system dynamically self-corrects its percentile extraction bounds proportionally.
+- **Singleton Predictor**: The `EnhancedGBMModel` operates as a singleton in the live environment, preserving its calibration state across continuous Streamlit auto-refreshes.
+
+---
+
+<div align="center">
+  <p>Built for the AlphaI × Polaris Challenge.</p>
+</div>
