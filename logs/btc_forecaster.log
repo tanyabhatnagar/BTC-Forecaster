@@ -1,0 +1,60 @@
+2026-05-03 15:23:08,168 [INFO] __main__: Fetching backtest data (720 candles)...
+2026-05-03 15:23:09,803 [INFO] data.fetcher: Fetched 720 candles for BTCUSDT. Latest: 2026-05-03 09:00:00+00:00
+2026-05-03 15:23:09,807 [INFO] __main__: Data fetched: 719 rows, 2026-04-03 11:00:00+00:00 to 2026-05-03 09:00:00+00:00
+2026-05-03 15:23:09,807 [INFO] __main__: Running backtest (this may take a few minutes)...
+2026-05-03 15:23:09,839 [INFO] backtest.engine: Backtest progress: 0.0% (0/688)
+2026-05-03 15:23:10,767 [INFO] backtest.engine: Backtest progress: 14.5% (100/688)
+2026-05-03 15:23:11,549 [INFO] backtest.engine: Backtest progress: 29.1% (200/688)
+2026-05-03 15:23:12,421 [INFO] backtest.engine: Backtest progress: 43.6% (300/688)
+2026-05-03 15:23:13,427 [INFO] backtest.engine: Backtest progress: 58.1% (400/688)
+2026-05-03 15:23:14,603 [INFO] backtest.engine: Backtest progress: 72.7% (500/688)
+2026-05-03 15:23:15,831 [INFO] backtest.engine: Backtest progress: 87.2% (600/688)
+2026-05-03 15:23:17,002 [INFO] backtest.engine: Backtest complete. 688 predictions generated.
+2026-05-03 15:57:14,858 [INFO] __main__: Fetching backtest data (720 candles)...
+2026-05-03 15:57:15,511 [INFO] data.fetcher: Fetched 720 candles for BTCUSDT. Latest: 2026-05-03 10:00:00+00:00
+2026-05-03 15:57:15,514 [INFO] __main__: Data fetched: 719 rows, 2026-04-03 12:00:00+00:00 to 2026-05-03 10:00:00+00:00
+2026-05-03 15:57:15,515 [INFO] __main__: Running backtest (this may take a few minutes)...
+2026-05-03 15:57:15,548 [INFO] backtest.engine: Backtest progress: 0.0% (0/688)
+2026-05-03 15:57:16,415 [INFO] backtest.engine: Backtest progress: 14.5% (100/688)
+2026-05-03 15:57:17,217 [INFO] backtest.engine: Backtest progress: 29.1% (200/688)
+2026-05-03 15:57:18,112 [INFO] backtest.engine: Backtest progress: 43.6% (300/688)
+2026-05-03 15:57:19,154 [INFO] backtest.engine: Backtest progress: 58.1% (400/688)
+2026-05-03 15:57:20,358 [INFO] backtest.engine: Backtest progress: 72.7% (500/688)
+2026-05-03 15:57:21,618 [INFO] backtest.engine: Backtest progress: 87.2% (600/688)
+2026-05-03 15:57:22,862 [INFO] backtest.engine: Backtest complete. 688 predictions generated.
+2026-05-03 15:59:53,795 [INFO] __main__: Fetching backtest data (720 candles)...
+2026-05-03 15:59:54,437 [INFO] data.fetcher: Fetched 720 candles for BTCUSDT. Latest: 2026-05-03 10:00:00+00:00
+2026-05-03 15:59:54,441 [INFO] __main__: Data fetched: 719 rows, 2026-04-03 12:00:00+00:00 to 2026-05-03 10:00:00+00:00
+2026-05-03 15:59:54,441 [INFO] __main__: Running backtest (this may take a few minutes)...
+2026-05-03 15:59:54,471 [INFO] backtest.engine: Backtest progress: 0.0% (0/688)
+2026-05-03 15:59:55,388 [INFO] backtest.engine: Backtest progress: 14.5% (100/688)
+2026-05-03 15:59:56,171 [INFO] backtest.engine: Backtest progress: 29.1% (200/688)
+2026-05-03 15:59:57,044 [INFO] backtest.engine: Backtest progress: 43.6% (300/688)
+2026-05-03 15:59:58,315 [INFO] backtest.engine: Backtest progress: 58.1% (400/688)
+2026-05-03 15:59:59,784 [INFO] backtest.engine: Backtest progress: 72.7% (500/688)
+2026-05-03 16:00:01,136 [INFO] backtest.engine: Backtest progress: 87.2% (600/688)
+2026-05-03 16:00:02,551 [INFO] backtest.engine: Backtest complete. 688 predictions generated.
+2026-05-03 16:04:20,610 [INFO] __main__: Fetching backtest data (720 candles)...
+2026-05-03 16:04:21,463 [INFO] data.fetcher: Fetched 720 candles for BTCUSDT. Latest: 2026-05-03 10:00:00+00:00
+2026-05-03 16:04:21,466 [INFO] __main__: Data fetched: 719 rows, 2026-04-03 12:00:00+00:00 to 2026-05-03 10:00:00+00:00
+2026-05-03 16:04:21,466 [INFO] __main__: Running backtest (this may take a few minutes)...
+2026-05-03 16:04:21,500 [INFO] backtest.engine: Backtest progress: 0.0% (0/688)
+2026-05-03 16:04:22,474 [INFO] backtest.engine: Backtest progress: 14.5% (100/688)
+2026-05-03 16:04:23,257 [INFO] backtest.engine: Backtest progress: 29.1% (200/688)
+2026-05-03 16:04:24,141 [INFO] backtest.engine: Backtest progress: 43.6% (300/688)
+2026-05-03 16:04:25,188 [INFO] backtest.engine: Backtest progress: 58.1% (400/688)
+2026-05-03 16:04:26,430 [INFO] backtest.engine: Backtest progress: 72.7% (500/688)
+2026-05-03 16:04:27,719 [INFO] backtest.engine: Backtest progress: 87.2% (600/688)
+2026-05-03 16:04:28,994 [INFO] backtest.engine: Backtest complete. 688 predictions generated.
+2026-05-03 16:05:52,661 [INFO] __main__: Fetching backtest data (720 candles)...
+2026-05-03 16:05:53,468 [INFO] data.fetcher: Fetched 720 candles for BTCUSDT. Latest: 2026-05-03 10:00:00+00:00
+2026-05-03 16:05:53,472 [INFO] __main__: Data fetched: 719 rows, 2026-04-03 12:00:00+00:00 to 2026-05-03 10:00:00+00:00
+2026-05-03 16:05:53,473 [INFO] __main__: Running backtest (this may take a few minutes)...
+2026-05-03 16:05:53,505 [INFO] backtest.engine: Backtest progress: 0.0% (0/688)
+2026-05-03 16:05:54,422 [INFO] backtest.engine: Backtest progress: 14.5% (100/688)
+2026-05-03 16:05:55,207 [INFO] backtest.engine: Backtest progress: 29.1% (200/688)
+2026-05-03 16:05:56,083 [INFO] backtest.engine: Backtest progress: 43.6% (300/688)
+2026-05-03 16:05:57,157 [INFO] backtest.engine: Backtest progress: 58.1% (400/688)
+2026-05-03 16:05:58,347 [INFO] backtest.engine: Backtest progress: 72.7% (500/688)
+2026-05-03 16:05:59,579 [INFO] backtest.engine: Backtest progress: 87.2% (600/688)
+2026-05-03 16:06:00,755 [INFO] backtest.engine: Backtest complete. 688 predictions generated.
